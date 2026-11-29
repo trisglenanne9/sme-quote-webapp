@@ -10,7 +10,7 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 | | |
 |---|---|
 | 🖱️ **[Try the demo](https://trisglenanne9.github.io/sme-quote-webapp/)** | the real front end with made-up data, in your browser, no login |
-| ▶️ **[Watch the 1-minute video](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)** | what it does and how it is built, with voiceover and captions |
+| ▶️ **[Watch the 2-minute video](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)** | where the data comes from, a live refresh from Excel, then the daily work, with voiceover and captions |
 | 📘 **[User guide](docs/GUIDE.md)** | every view, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
@@ -18,7 +18,7 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 
 [![The walkthrough video: how it is built, then the Quote Report, click-to-filter, the Quote Tree and Quote vs Billing](docs/video/poster.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
 
-*The 55-second walkthrough, with voiceover and captions: what it replaced · how it is built · this year against last · click to filter · the Quote Tree · Quote vs Billing · Refresh.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard-1080p.mp4) (MP4, 3.8 MB). Captions: [captions.srt](docs/video/captions.srt).
+*The 1:50 walkthrough, with voiceover and captions: what it replaced · how it is built · the source files · a quote marked signed back in Excel, then Refresh runs the real engines and this month's signed-back value moves from RM 607K to RM 627K · the formula behind each card · click to filter · the Quote Tree · the Lead Tracker · Quote vs Billing · client search.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard-walkthrough.mp4) (MP4, 11 MB). Captions: [captions.srt](docs/video/captions.srt).
 
 ![Click a bar and every chart follows; then drill the Quote Tree from year to agent entity to service](docs/images/demo.gif)
 

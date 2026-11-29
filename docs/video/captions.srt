@@ -1,35 +1,116 @@
 1
-00:00:00,100 --> 00:00:05,120
-SME Quote Dashboard: which quotes came back signed, and what has been billed.
+00:00:00,400 --> 00:00:04,849
+The SME Quote dashboard shows the sales team
+which quotes came back signed, what
 
 2
-00:00:05,672 --> 00:00:12,322
-It replaced a Power BI report that everyone needed a licence for, rebuilt by hand from one Excel register.
+00:00:04,849 --> 00:00:08,630
+they are worth, and how much of the
+contracted work has been billed.
 
 3
-00:00:12,875 --> 00:00:22,335
-Now an Azure Function reads the register and three lead trackers from SharePoint, and writes one private data file. Staff sign in with their company account.
+00:00:09,130 --> 00:00:13,605
+It replaced a Power BI report that every
+viewer needed a licence for.
 
 4
-00:00:22,890 --> 00:00:28,390
-The Quote Report shows the acceptance rate and signed-back value, this year against last.
+00:00:13,605 --> 00:00:18,080
+Now two Python engines on Azure rebuild it
+from the team's own files.
 
 5
-00:00:28,945 --> 00:00:32,495
-Click any bar, and every chart on the page follows.
+00:00:18,580 --> 00:00:20,513
+Those files live on SharePoint:
 
 6
-00:00:33,046 --> 00:00:38,906
-The Quote Tree breaks the value down by year, agent, and service, one click at a time.
+00:00:20,513 --> 00:00:24,940
+the quote register, and three lead trackers,
+one for each lead channel.
 
 7
-00:00:39,457 --> 00:00:45,027
-Quote versus Billing shows contract value, what has been billed, and what is left to bill.
+00:00:25,640 --> 00:00:29,622
+Say a client signs back a quote today:
 
 8
-00:00:45,580 --> 00:00:49,590
-One press of Refresh rebuilds every figure in about a minute.
+00:00:29,622 --> 00:00:33,080
+RM 19,750, for a statutory audit.
 
 9
-00:00:50,146 --> 00:00:54,366
-SME Quote Dashboard. A demo with made-up data.
+00:00:34,480 --> 00:00:39,552
+Press Refresh. The quote engine re-runs the
+register's Power Query steps, then the
+
+10
+00:00:39,552 --> 00:00:43,820
+dashboard's function reads its rows and
+writes one private data file.
+
+11
+00:00:44,320 --> 00:00:52,673
+This month's signed-back value rises from RM
+607K to RM 627K, and accepted quotes go
+
+12
+00:00:52,673 --> 00:00:56,850
+from 220 to 221. Nobody re-typed a number.
+
+13
+00:00:57,350 --> 00:01:02,582
+Every card shows its formula behind the
+small i, using the same rules as the old
+
+14
+00:01:02,582 --> 00:01:03,040
+report.
+
+15
+00:01:03,540 --> 00:01:06,779
+Click any bar to filter the whole page.
+
+16
+00:01:06,779 --> 00:01:08,440
+Here, only tax work.
+
+17
+00:01:08,940 --> 00:01:14,143
+The Quote Tree breaks the value down, by
+year, agent team, service and agent, and
+
+18
+00:01:14,143 --> 00:01:16,520
+suggests the most telling next split.
+
+19
+00:01:17,020 --> 00:01:22,520
+The Lead Tracker follows every enquiry, from
+first contact to an accepted quotation.
+
+20
+00:01:23,020 --> 00:01:27,974
+Quote versus Billing shows, for each company
+in the group, what was contracted, what
+
+21
+00:01:27,974 --> 00:01:30,510
+has been billed, and what is still to bill.
+
+22
+00:01:31,010 --> 00:01:34,680
+Search for a client, and the table opens
+straight to it.
+
+23
+00:01:35,180 --> 00:01:38,415
+It runs inside the firm's own Microsoft
+tenant:
+
+24
+00:01:38,415 --> 00:01:43,990
+company sign-in only, private storage, no
+licences, and almost no cost when idle.
+
+25
+00:01:45,290 --> 00:01:49,610
+SME Quote dashboard. A demo with made-up
+data.
+
