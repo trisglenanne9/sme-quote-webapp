@@ -10,11 +10,15 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 | | |
 |---|---|
 | 🖱️ **[Try the demo](https://trisglenanne9.github.io/sme-quote-webapp/)** | the real front end with made-up data, in your browser, no login |
-| 🎬 **[Watch the 1-minute video](docs/video/sme-quote-dashboard-720p.mp4)** | what it does and how it is built ([captions](docs/video/captions.srt)) |
+| ▶️ **[Watch the 1-minute video](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)** | what it does and how it is built, with voiceover and captions |
 | 📘 **[User guide](docs/GUIDE.md)** | every view, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
 ## See it working
+
+[![The walkthrough video: how it is built, then the Quote Report, click-to-filter, the Quote Tree and Quote vs Billing](docs/video/poster.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
+
+*The 55-second walkthrough, with voiceover and captions: what it replaced · how it is built · this year against last · click to filter · the Quote Tree · Quote vs Billing · Refresh.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard-1080p.mp4) (MP4, 3.8 MB). Captions: [captions.srt](docs/video/captions.srt).
 
 ![Click a bar and every chart follows; then drill the Quote Tree from year to agent entity to service](docs/images/demo.gif)
 
