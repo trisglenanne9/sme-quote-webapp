@@ -653,7 +653,7 @@ input.filter-select{background-image:none !important;cursor:text;padding-right:1
   </div>
 </div>
 
-<div class="footer"><!--TS_START-->NEVER_BUILT<!--TS_END--> &middot; Source: Lead Tracker Report_COE.xlsx + Lead Tracker Report_Online.xlsx + Lead Tracker Report_Partners.xlsx</div>
+<div class="footer"><!--TS_START-->NEVER_BUILT<!--TS_END--> &middot; Source: Lead Tracker Report_Branch A.xlsx + Lead Tracker Report_Online.xlsx + Lead Tracker Report_Partners.xlsx</div>
 </div>
 
 <div id="pageContractvalue" style="display:none">
@@ -1061,13 +1061,13 @@ if (typeof ROWS === 'undefined') var ROWS = [];
 if (typeof LEADS === 'undefined') var LEADS = [];
 
 (function(){
-  var coePositions = {'Assistant Manager':1,'Manager':1,'Supervisor':1,'Senior Manager':1,'Associate':1,'Associate Director':1,'Head':1,'Senior':1,'Audit Partner':1,'Manager-Resigned':1};
+  var branchAPositions = {'Assistant Manager':1,'Manager':1,'Supervisor':1,'Senior Manager':1,'Associate':1,'Associate Director':1,'Head':1,'Senior':1,'Audit Partner':1,'Manager-Resigned':1};
   ROWS.forEach(function(r){
     if(!r.pbl || r.pbl === ''){
-      if(r.pos === 'Non-CoE' || r.pos === 'Non-CoE_Online'){
-        r.pbl = 'Non-CoE Staff';
-      } else if(r.pos && r.pos !== '' && coePositions[r.pos]){
-        r.pbl = 'CoE Staff';
+      if(r.pos === 'Other' || r.pos === 'Other_Online'){
+        r.pbl = 'Other Staff';
+      } else if(r.pos && r.pos !== '' && branchAPositions[r.pos]){
+        r.pbl = 'Branch A Staff';
       }
     }
   });
