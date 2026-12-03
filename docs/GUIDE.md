@@ -96,7 +96,7 @@ Each card shows its formula behind the ⓘ. In short ("this year" = the year of 
 | **Billing To Date** | sum billed against those same quotes only; invoices not tied to a quote with a contract value are not included |
 | **Unbilled Balance** | sum of "remaining to bill" (where above zero) for those quotes: contracted work still to invoice, not the firm's receivables |
 | **Service Nature** | One-Off for one-off cycles (one-off accounting, backlog, advisory, special audit, …); everything else Recurring |
-| **Position group** | Master/Event Lead when no position is recorded; otherwise CoE Staff or Non-CoE Staff |
+| **Position group** | Master/Event Lead when no position is recorded; otherwise Branch A Staff or Other Staff |
 | **Conversion days** | days from quote to signed back |
 
 ## 5. "Why does this number differ from …?"
@@ -107,7 +107,7 @@ Each card shows its formula behind the ⓘ. In short ("this year" = the year of 
 | Last month's screenshot | quotes are signed back late: a quote from December counts in this year's acceptance rate when it is signed in January |
 | Quote vs Billing vs the Quote Report (CV) | Quote vs Billing filters by **billing month** as well; clear the Billing Month filter to compare |
 | Total invoicing in the accounting system | Billing To Date covers only invoices tied to quotes with a contract value |
-| Another branch's report | this dashboard covers the CoE branch (and its tax-advisory quotes) only |
+| Another branch's report | this dashboard covers one branch (and its tax-advisory quotes) only |
 
 ## 6. When something looks wrong
 

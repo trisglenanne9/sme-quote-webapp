@@ -45,7 +45,7 @@
   <text x="52" y="324" class="ct">SharePoint (one site)</text>
   <text x="52" y="346" class="cb">Lead Tracker workbooks via</text>
   <text x="52" y="364" class="cb">Microsoft Graph:</text>
-  <text x="52" y="384" class="mono">• CoE      (sheet "COE")</text>
+  <text x="52" y="384" class="mono">• Branch A (sheet "Branch A")</text>
   <text x="52" y="402" class="mono">• Online   (sheet "LEAD REPORT")</text>
   <text x="52" y="420" class="mono">• Partners (header-name match,</text>
   <text x="52" y="436" class="mono">            optional, fail-soft)</text>
@@ -75,7 +75,7 @@
   <text x="374" y="216" class="mono">2  MSAL client-credentials token for Graph</text>
   <text x="374" y="236" class="mono">3  load quote rows (managed identity)</text>
   <text x="374" y="256" class="mono">4  download + parse lead trackers</text>
-  <text x="374" y="276" class="mono">5  keep BRANCH ∈ {COE, TA}; derive service</text>
+  <text x="374" y="276" class="mono">5  keep this branch + TA; derive service</text>
   <text x="374" y="296" class="mono">   nature, position group, status, yyyy-mm</text>
   <text x="374" y="316" class="mono">6  0 rows? abort, keep yesterday's file</text>
   <text x="374" y="336" class="mono">7  render dashboard-data.js  (ROWS, LEADS, BILL,</text>

@@ -29,8 +29,8 @@ The second constraint is data protection: quote and billing data is client data.
 | Source | Owner | Access | Refreshed | Size | Known quirks |
 |---|---|---|---|---|---|
 | Quote rows (from the quote engine) | sales team, via the register | `ManagedIdentityCredential`, role *Storage Blob Data Reader* | each Refresh | ~7,000 task lines | wrapped as `window.DASHBOARD_DATA = {quote_billing:{rows:[…]}}`; columns are matched **by header name** through an alias list, so a renamed or moved column fails loudly with the list of headers found, instead of silently shifting |
-| Lead Tracker: CoE | CoE team | Microsoft Graph, app-only, `Sites.Selected` on one site | each Refresh | ~1,150 leads | positional columns; status in column 36 |
-| Lead Tracker: online channel | channel team | same | each Refresh | ~450 leads | a different layout: status is one column earlier than in the CoE file |
+| Lead Tracker: Branch A | Branch A team | Microsoft Graph, app-only, `Sites.Selected` on one site | each Refresh | ~1,150 leads | positional columns; status in column 36 |
+| Lead Tracker: online channel | channel team | same | each Refresh | ~450 leads | a different layout: status is one column earlier than in the Branch A file |
 | Lead Tracker: partners | partner channel | same | each Refresh | a handful | located **by header name**, not position; optional and fail-soft (missing file or a 403 is logged and skipped) |
 
 Why the managed identity is created explicitly: the Function App also carries the Graph app's client ID and secret in its settings. `DefaultAzureCredential` would pick those up and try to read storage as the Graph app, which has no storage role. `ManagedIdentityCredential` avoids that.
@@ -44,7 +44,7 @@ Why the managed identity is created explicitly: the Function App also carries th
 | Lock | writes `refresh-lock.json`; a second caller gets **409** | two refreshes never interleave; a lock older than 5 minutes is treated as stale, so a crash can't block refreshes forever |
 | Authenticate | MSAL client-credentials token for Graph | no user credentials are involved |
 | Extract | quote rows from Blob; lead workbooks through Graph (`openpyxl`, read-only, values only) | the sources are never modified |
-| Clean | keep branch COE / TA (case-insensitive); dates to `YYYY-MM`; derive service nature (one-off vs recurring), position group, status (Accepted / Declined / Cancel / Pending) | one vocabulary for every view |
+| Clean | keep this branch and TA (case-insensitive); dates to `YYYY-MM`; derive service nature (one-off vs recurring), position group, status (Accepted / Declined / Cancel / Pending) | one vocabulary for every view |
 | Combine | rows + leads + a per-quote billing index `BILL[quote] = [[month, billed, remaining], …]` | |
 | Guard | zero quote rows → abort | an empty or broken source never replaces good data |
 | Store | `dashboard-data.js` (all rows + month list + default YTD range + timestamp); `dashboard-summary.json` (headline KPIs) — both with `no-cache` headers | the next page load sees the new data immediately |
