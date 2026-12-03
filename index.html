@@ -534,10 +534,10 @@ input.filter-select{background-image:none !important;cursor:text;padding-right:1
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 30px 12px">
   <div class="card"><h3>Conversion Days by Agent Entity</h3>
-    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>CM</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>COE-BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>BD</span></div>
+    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Unit C</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>Unit A</span><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Unit B</span></div>
     <div class="chart-box" id="boxConvDonut" style="height:280px"><canvas id="chartConvDonut"></canvas></div></div>
   <div class="card"><h3>SBD Value YTD by Agent Entity</h3>
-    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>COE-BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>CM</span></div>
+    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Unit B</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>Unit A</span><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Unit C</span></div>
     <div class="chart-box" id="boxAgentDonut" style="height:280px"><canvas id="chartAgentDonut"></canvas></div></div>
 </div>
 
@@ -730,10 +730,10 @@ input.filter-select{background-image:none !important;cursor:text;padding-right:1
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 30px 12px">
   <div class="card"><h3>Conversion Days by Agent Entity</h3>
-    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>CM</span><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>COE-BD</span></div>
+    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Unit B</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>Unit C</span><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Unit A</span></div>
     <div class="chart-box" id="cvBoxConvDonut" style="height:280px"><canvas id="cvChartConvDonut"></canvas></div></div>
   <div class="card"><h3>Contract Value YTD by Agent Entity</h3>
-    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>COE-BD</span><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>CM</span></div>
+    <div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Unit B</span><span class="legend-item"><span class="legend-dot" style="background:var(--cyan)"></span>Unit A</span><span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Unit C</span></div>
     <div class="chart-box" id="cvBoxAgentDonut" style="height:280px"><canvas id="cvChartAgentDonut"></canvas></div></div>
 </div>
 
@@ -1054,7 +1054,7 @@ function showPage(page){
 var _chartOK=typeof Chart!=='undefined';
 if(_chartOK){Chart.defaults.font.family="'Segoe UI',system-ui,sans-serif";Chart.defaults.font.size=10;Chart.defaults.color='#94a3b8';}
 const CYC='rgba(6,182,212,0.85)',LYC='rgba(20,184,166,0.5)';
-var AG_COLORS={'COE-BD':'rgba(6,182,212,0.85)','BD':'rgba(20,184,166,0.7)','CM':'rgba(16,185,129,0.7)','GBS-BD':'rgba(148,163,184,0.5)','HQ-BD':'rgba(99,102,241,0.6)','(Blank)':'rgba(244,114,182,0.5)'};
+var AG_COLORS={'Unit A':'rgba(6,182,212,0.85)','Unit B':'rgba(20,184,166,0.7)','Unit C':'rgba(16,185,129,0.7)','Unit E':'rgba(148,163,184,0.5)','Unit D':'rgba(99,102,241,0.6)','(Blank)':'rgba(244,114,182,0.5)'};
 function agColor(name){return AG_COLORS[name]||'rgba(148,163,184,0.4)'}
 
 if (typeof ROWS === 'undefined') var ROWS = [];
@@ -2779,8 +2779,8 @@ function qvbClickIndustry(filterId, ind) {
 }
 
 function renderQVBPage(filterId) {
-  var entityOrder = ['NWDIGITAL','NWSEC','NWAUDIT','NWACC','NWTAX','NWOS','NWPAY'];
-  var topGroup = ['NWDIGITAL','NWSEC'];
+  var entityOrder = ['DIG','SEC','AUD','ACC','TAX','OUT','PAY'];
+  var topGroup = ['DIG','SEC'];
   var bmMatchFn = getBmMatchFn(filterId);
   var st = qvbState[filterId];
   var allRows = getQVBData(filterId);
@@ -2809,7 +2809,7 @@ function renderQVBPage(filterId) {
   rows.forEach(function(r) {
     if (!bmMatchFn(r.bm)) return;
     var parts = r.eq.split(' ');
-    var qn = parts[0], ent = parts[1] || '(Blank)', ag = r.ag || 'BD';
+    var qn = parts[0], ent = parts[1] || '(Blank)', ag = r.ag || 'Unit B';
     if (!entityMap[ent]) entityMap[ent] = {qns:{}, cyv:0, rowsCount:0, bil:0, rtbQns:{}, rtb:0, agents:{}, indCyv:{}};
     var em = entityMap[ent];
     em.qns[qn] = 1;
@@ -3034,7 +3034,7 @@ function renderQVBPage(filterId) {
       rows.forEach(function(r) {
         var parts = r.eq.split(' ');
         var rEnt = parts[1] || '(Blank)';
-        var rAg = r.ag || 'BD';
+        var rAg = r.ag || 'Unit B';
         if (rEnt === ent && rAg === st.ag) {
           var ind = normInd(r.ind);
           indMap[ind] = (indMap[ind]||0) + r.cycv;
