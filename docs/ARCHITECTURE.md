@@ -1,4 +1,4 @@
-# SME Quote Dashboard: technical architecture
+# SME Quote Web App: technical architecture
 
 [← Back to the overview](../README.md) · [User guide](GUIDE.md)
 
@@ -8,7 +8,9 @@
 
 ## 1. The constraint that shapes it
 
-The sales team keeps working in Excel on SharePoint, and that must not change. Everything else follows: the app **reads** the register and the lead trackers and never writes to them, so there is no second copy to keep in step and no new process for anyone to learn.
+The old Power BI report could only be refreshed by the person who built it, a refresh took several minutes, and every viewer needed a licence. This design lets any signed-in member of staff rebuild the data in about a minute, shows everyone the same figures, and needs no licences.
+
+The business development team keeps working in Excel on SharePoint, and that must not change. Everything else follows: the app **reads** the register and the lead trackers and never writes to them, so there is no second copy to keep in step and no new process for anyone to learn.
 
 The second constraint is data protection: quote and billing data is client data. It stays inside the firm's own Microsoft tenant, behind the company sign-in, in storage with no public access.
 
@@ -16,7 +18,7 @@ The second constraint is data protection: quote and billing data is client data.
 
 | Box | Runs on | Job |
 |---|---|---|
-| SME Quote register | SharePoint Online | the sales team's master list of quotes and task lines |
+| SME Quote register | SharePoint Online | the business development team's master list of quotes and task lines |
 | Lead Tracker workbooks (3) | SharePoint Online | enquiries from three lead channels |
 | Quote engine | Azure Functions (a separate, earlier project) | turns the register's Power Query logic into Python and writes clean quote & billing rows to its own private Blob |
 | Refresh function | Azure Functions, Python 3.11, Flex Consumption | rebuilds this dashboard's data file on demand |
@@ -28,7 +30,7 @@ The second constraint is data protection: quote and billing data is client data.
 
 | Source | Owner | Access | Refreshed | Size | Known quirks |
 |---|---|---|---|---|---|
-| Quote rows (from the quote engine) | sales team, via the register | `ManagedIdentityCredential`, role *Storage Blob Data Reader* | each Refresh | ~7,000 task lines | wrapped as `window.DASHBOARD_DATA = {quote_billing:{rows:[…]}}`; columns are matched **by header name** through an alias list, so a renamed or moved column fails loudly with the list of headers found, instead of silently shifting |
+| Quote rows (from the quote engine) | business development team, via the register | `ManagedIdentityCredential`, role *Storage Blob Data Reader* | each Refresh | ~7,000 task lines | wrapped as `window.DASHBOARD_DATA = {quote_billing:{rows:[…]}}`; columns are matched **by header name** through an alias list, so a renamed or moved column fails loudly with the list of headers found, instead of silently shifting |
 | Lead Tracker: Branch A | Branch A team | Microsoft Graph, app-only, `Sites.Selected` on one site | each Refresh | ~1,150 leads | positional columns; status in column 36 |
 | Lead Tracker: online channel | channel team | same | each Refresh | ~450 leads | a different layout: status is one column earlier than in the Branch A file |
 | Lead Tracker: partners | partner channel | same | each Refresh | a handful | located **by header name**, not position; optional and fail-soft (missing file or a 403 is logged and skipped) |
@@ -68,7 +70,7 @@ The full KPI definitions are in the [user guide](GUIDE.md#definitions); each car
 
 ## 6. Refresh & monitoring
 
-- **Trigger:** the Refresh button on the page (no timer). The button shows "about 1 minute", gives up after 4 minutes, reports 409 as "another refresh is running", and starts a 30-second cool-down after an error.
+- **Trigger:** the Refresh button on the page (no timer). Any signed-in member of staff can press it, so nobody has to ask one person to refresh. The button shows "about 1 minute", gives up after 4 minutes, reports 409 as "another refresh is running", and starts a 30-second cool-down after an error.
 - **Last refreshed:** every view shows the timestamp written into the data file; after a successful refresh the page reloads and says "Last refreshed: just now".
 - **Logs:** Application Insights on the Function App.
 - **Health:** `GET /api/health` (anonymous) answers whether the Graph settings are present, never their values, for uptime monitors.
@@ -106,7 +108,7 @@ The full KPI definitions are in the [user guide](GUIDE.md#definitions); each car
 | Reuse the quote engine's rows | one implementation of the register's Power Query logic | parsing the 7 MB workbook a second time |
 | Azure-direct hosting | on-demand, all inside the tenant, logs in Application Insights | an earlier GitHub Actions + Pages version (scheduled, laggy, harder to debug) |
 | Vanilla JS + Chart.js | no build step; one file to deploy | a SPA framework |
-| Refresh button, not a schedule | data changes when the sales team updates the register; people refresh when they need it | a nightly timer |
+| Refresh button, not a schedule | data changes when the business development team updates the register; any signed-in member of staff can refresh when they need it, so nobody waits for one person | a nightly timer |
 
 ## 11. Known limits
 
