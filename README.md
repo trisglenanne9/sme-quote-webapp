@@ -1,6 +1,6 @@
-# SME Quote Dashboard: quotes, sign-backs and billing for an advisory firm's sales team, as a secure Azure web app
+# SME Quote Web App: a Power BI report rebuilt as a secure Azure web app for a business development team
 
-The sales and management team of a Malaysian accounting and advisory firm use it to see which quotes came back signed, how this year compares with last, where each ringgit of signed value came from, and how much contracted work is still to be billed. It replaced a Power BI report that every viewer needed a licence for, and that was rebuilt by hand from one Excel register.
+The business development team of a Malaysian accounting and advisory firm followed its quotes in a Power BI report. Only the person who built it could refresh it, which took several minutes, so everyone else had to ask and wait. Viewers also needed a paid licence. This web app replaced it: any member of staff can refresh it in about a minute, everyone sees the same figures, and only company accounts can sign in. It shows which quotes clients accepted, how this year compares with last, and how much contracted work is still to invoice.
 In use since May 2026.
 
 Charts were the easy part. This page explains **how the pieces fit together**: where the data comes from, how one button rebuilds it, who can see it, and how it stays private.
@@ -18,13 +18,13 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 
 [![Cover: A Power BI report rebuilt as a secure Azure web app. Click to watch the 1:28 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
 
-*The 1:28 walkthrough, with voiceover and captions: the problem (one person could refresh it, everyone else waited) · the approach, including how it is built on Microsoft Azure (Excel files read, never changed; one Refresh rebuilds one shared data file; company work accounts only) · a quote accepted, then any member of staff presses Refresh · the rule behind each number. Every number is made up.* Captions: [video.srt](https://trisglenanne9.github.io/sme-quote-webapp/video.srt).
+*The 1:28 walkthrough, with voiceover and captions: the problem with the old report, how the web app is built on Azure, then the app at work. Every number is made up.* Captions: [video.srt](https://trisglenanne9.github.io/sme-quote-webapp/video.srt).
 
 ![Click a bar and every chart follows; then drill the Quote Tree from year to agent entity to service](docs/images/demo.gif)
 
 ## How it works
 
-![How the SME Quote Dashboard is built: the sales team's Excel register and lead trackers stay on SharePoint; a quote engine turns the register into clean rows; pressing Refresh runs an Azure Function that reads those rows and the lead trackers and writes one private data file; staff sign in with their company Microsoft account to a Static Web App with eight views](docs/images/architecture-overview.svg)
+![How the SME Quote Web App is built: the business development team's Excel register and lead trackers stay on SharePoint; a quote engine turns the register into clean rows; pressing Refresh runs an Azure Function that reads those rows and the lead trackers and writes one private data file; staff sign in with their company Microsoft account to a Static Web App with eight views](docs/images/architecture-overview.svg)
 
 ```mermaid
 flowchart LR
@@ -46,15 +46,15 @@ flowchart LR
 
 ## The problem it solves
 
-Quotes were reported from a Power BI file built on the sales team's Excel register. Everyone who opened it needed a Power BI licence, the figures were only as fresh as the last time someone refreshed it by hand, and the rules behind each number were buried in measures few people could read.
+Quotes were reported from a Power BI file built on the business development team's Excel register. Only the person who built it could refresh it, and a refresh took several minutes, all by hand. Anyone else who needed up-to-date numbers, for example before a meeting with a manager, had to ask them and wait. Everyone who opened it also needed a Power BI licence, and the rules behind each number were buried in measures few people could read.
 
 ## The design choices, in plain terms
 
 | Choice | Why it matters |
 |---|---|
-| **Leave the sales team's spreadsheets where they are** | Nobody re-types data and there is no second copy to keep in step. The app only ever *reads* the files. |
+| **Leave the business development team's spreadsheets where they are** | Nobody re-types data and there is no second copy to keep in step. The app only ever *reads* the files. |
 | **Reuse the quote engine instead of re-parsing Excel** | The register's Power Query logic (which row carries the contract value, how billing is allocated) lives in one place, so this dashboard and the firm's other quote reports always agree. |
-| **Refresh on demand, not on a timer** | One button rebuilds everything in about a minute. Nothing runs while nobody is looking, so it costs almost nothing to run and there are no Power BI licences. |
+| **Refresh on demand, not on a timer** | One button rebuilds everything in about a minute, and any signed-in member of staff can press it, so nobody waits for one person. Nothing runs while nobody is looking, so it costs almost nothing to run and there are no Power BI licences. |
 | **Do the maths in the browser** | The page receives every row once, then each filter, cross-filter and drill-down is calculated instantly on the user's machine, without another round trip. |
 | **Keep the data locked away** | The storage has no public door: the page reads its data through the function, which checks a key. Only company Microsoft accounts get in; personal accounts and other domains are turned away, and Sign out also ends the Microsoft session. |
 | **Least privilege everywhere** | The app can read one SharePoint site and nothing else, and reads the quote rows with its own managed identity rather than a shared password. |
@@ -112,7 +112,7 @@ More in the [user guide](docs/GUIDE.md).
 | Views | 8 |
 | Data sources | 4 files (1 quote register + 3 lead trackers) |
 | Records | about 7,000 quote lines and 1,600 leads |
-| Refresh | on demand, about 1 minute |
+| Refresh | on demand by any signed-in staff member, about 1 minute (before: several minutes, one person) |
 | Running cost | pay per use: the functions scale to zero, the Static Web App is on the Free plan, no Power BI licences |
 
 ## Made by
