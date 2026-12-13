@@ -1,102 +1,102 @@
 1
-00:00:01,000 --> 00:00:04,824
-The sales team followed
+00:00:01,000 --> 00:00:05,256
+The business development team followed
 its quotes in a Power BI report.
 
 2
-00:00:05,024 --> 00:00:08,524
+00:00:05,456 --> 00:00:08,956
 Only the person who built it
 could refresh the numbers.
 
 3
-00:00:08,624 --> 00:00:13,288
+00:00:09,056 --> 00:00:13,720
 So everyone else had to ask and wait,
 even when a manager was waiting.
 
 4
-00:00:13,588 --> 00:00:17,124
+00:00:14,020 --> 00:00:17,556
 And a refresh took several
 minutes, all by hand.
 
 5
-00:00:17,524 --> 00:00:20,628
+00:00:17,956 --> 00:00:21,060
 Every viewer also needed a paid licence.
 
 6
-00:00:20,828 --> 00:00:23,764
+00:00:21,260 --> 00:00:24,196
 And the rules behind
 each number were hidden.
 
 7
-00:00:24,864 --> 00:00:29,000
+00:00:25,296 --> 00:00:29,432
 The aim was the same numbers,
 without the waiting or the licences.
 
 8
-00:00:29,400 --> 00:00:33,992
+00:00:29,832 --> 00:00:34,424
 This project rebuilt every number
 from the old report's own rules.
 
 9
-00:00:34,292 --> 00:00:36,586
+00:00:34,724 --> 00:00:37,018
 And it shows each rule on the page.
 
 10
-00:00:36,586 --> 00:00:39,536
+00:00:37,018 --> 00:00:39,968
 So anyone can see how
 a number is worked out.
 
 11
-00:00:40,036 --> 00:00:42,972
+00:00:40,468 --> 00:00:43,404
 It runs on Microsoft's
 cloud, called Azure.
 
 12
-00:00:43,572 --> 00:00:48,932
-The sales team keeps working in Excel,
+00:00:44,004 --> 00:00:48,812
+The team keeps working in Excel,
 and this project only reads those files.
 
 13
-00:00:49,332 --> 00:00:53,652
+00:00:49,212 --> 00:00:53,532
 Pressing Refresh asks a small cloud
 service to read the latest files
 
 14
-00:00:53,652 --> 00:00:55,748
+00:00:53,532 --> 00:00:55,628
 and rebuild one shared data file.
 
 15
-00:00:56,148 --> 00:00:58,185
+00:00:56,028 --> 00:00:58,065
 That file sits in private storage,
 
 16
-00:00:58,185 --> 00:01:01,900
+00:00:58,065 --> 00:01:01,780
 and only people with a company
 work account can open the page.
 
 17
-00:01:02,800 --> 00:01:04,992
+00:01:02,680 --> 00:01:04,872
 A client accepts a quote.
 
 18
-00:01:05,592 --> 00:01:07,938
+00:01:05,472 --> 00:01:07,818
 Any member of staff can press Refresh,
 
 19
-00:01:07,938 --> 00:01:11,024
+00:01:07,818 --> 00:01:10,904
 and about a minute later
 this month's total rises.
 
 20
-00:01:11,424 --> 00:01:15,608
+00:01:11,304 --> 00:01:15,488
 Everyone who opens the page
 afterwards sees the same new figures.
 
 21
-00:01:16,208 --> 00:01:20,200
+00:01:16,088 --> 00:01:20,080
 The small "i" on each card shows
 how its number is worked out.
 
 22
-00:01:20,800 --> 00:01:23,064
+00:01:20,680 --> 00:01:22,944
 And nobody needs a licence.
