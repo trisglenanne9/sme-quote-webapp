@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" width="1320" height="800" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
-  <title>How the SME Quote Dashboard is built</title>
-  <desc>Sales keep their quote register and lead trackers in Excel. A quote engine turns the register into clean rows; pressing Refresh builds one data file from the quotes and leads and keeps it in private storage. Staff sign in with a company Microsoft account to a web page that shows eight views from that file.</desc>
+  <title>How the SME Quote Web App is built</title>
+  <desc>The business development team keeps its quote register and lead trackers in Excel. A quote engine turns the register into clean rows; pressing Refresh builds one data file from the quotes and leads and keeps it in private storage. Any signed-in member of staff can press Refresh. Staff sign in with a company Microsoft account to a web page that shows eight views from that file.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/>
@@ -20,8 +20,8 @@
   </defs>
 
   <rect x="0" y="0" width="1320" height="800" rx="18" fill="#f4f6f9"/>
-  <text x="24" y="40" font-size="22" font-weight="700" fill="#1f2733">How the SME Quote Dashboard is built</text>
-  <text x="24" y="64" font-size="14" fill="#5a6676">From the sales team's Excel files to eight interactive views, refreshed with one button</text>
+  <text x="24" y="40" font-size="22" font-weight="700" fill="#1f2733">How the SME Quote Web App is built</text>
+  <text x="24" y="64" font-size="14" fill="#5a6676">From the business development team's Excel files to eight interactive views, refreshed with one button</text>
 
   <rect x="20" y="82" width="1280" height="696" rx="14" fill="#f8fafc" stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="7 5"/>
   <text x="40" y="110" font-size="14" font-weight="700" fill="#1f4e79">The firm's own Microsoft 365 · company sign-in only · the data stays inside</text>
@@ -37,12 +37,14 @@
   <!-- SharePoint -->
   <rect class="card" x="60" y="172" width="290" height="140" rx="10"/>
   <text x="76" y="198" class="ct">SME Quote register</text>
-  <text x="76" y="221" class="cb">The sales team's Excel quote register.</text>
-  <text x="76" y="243" class="cb" font-style="italic">read only</text>
+  <text x="76" y="221" class="cb">The business development team's</text>
+  <text x="76" y="239" class="cb">Excel quote register.</text>
+  <text x="76" y="261" class="cb" font-style="italic">read only</text>
   <rect class="card" x="60" y="444" width="290" height="140" rx="10"/>
   <text x="76" y="470" class="ct">Lead trackers</text>
-  <text x="76" y="493" class="cb">The sales team's lead lists in Excel.</text>
-  <text x="76" y="515" class="cb" font-style="italic">read only</text>
+  <text x="76" y="493" class="cb">The business development team's</text>
+  <text x="76" y="511" class="cb">lead lists in Excel.</text>
+  <text x="76" y="533" class="cb" font-style="italic">read only</text>
 
   <!-- Azure -->
   <rect class="card" x="430" y="172" width="440" height="120" rx="10"/>
@@ -52,8 +54,8 @@
 
   <rect class="hot" x="430" y="332" width="440" height="190" rx="10"/>
   <text x="446" y="358" class="ct">Refresh (Azure, Python)</text>
-  <text x="446" y="381" class="cb">Runs when someone presses Refresh and builds</text>
-  <text x="446" y="401" class="cb">one data file from the quotes and leads.</text>
+  <text x="446" y="381" class="cb">Runs when any signed-in person presses Refresh,</text>
+  <text x="446" y="401" class="cb">and builds one data file from the quotes and leads.</text>
   <text x="446" y="429" class="cb" font-style="italic">about a minute; costs nothing while idle</text>
 
   <rect class="card" x="430" y="562" width="440" height="120" rx="10"/>
@@ -63,14 +65,15 @@
 
   <!-- Front end -->
   <rect class="hot" x="950" y="172" width="310" height="190" rx="10"/>
-  <text x="966" y="198" class="ct">The dashboard</text>
+  <text x="966" y="198" class="ct">The web app</text>
   <text x="966" y="221" class="cb">One web page, eight views.</text>
   <text x="966" y="243" class="cb" font-style="italic">filters and drill-downs answer instantly</text>
 
   <rect class="card" x="950" y="444" width="310" height="120" rx="10"/>
-  <text x="966" y="470" class="ct">Sales &amp; management</text>
+  <text x="966" y="470" class="ct">Staff &amp; management</text>
   <text x="966" y="493" class="cb">Sign in with a company Microsoft</text>
   <text x="966" y="511" class="cb">account. No one else gets in.</text>
+  <text x="966" y="529" class="cb">Any signed-in person can press Refresh.</text>
 
   <rect class="card" x="950" y="602" width="310" height="80" rx="10"/>
   <text x="966" y="628" class="ct">Other dashboards</text>

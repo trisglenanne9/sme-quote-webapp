@@ -1,4 +1,4 @@
-# SME Quote Dashboard: user guide
+# SME Quote Web App: user guide
 
 [← Back to the overview](../README.md) · [Technical architecture](ARCHITECTURE.md)
 
@@ -6,14 +6,14 @@
 
 ## 1. Who uses it and for what
 
-- **Sales (business development) and management:** how many quotes were accepted, how much value was signed back this month and this year, and how that compares with last year.
+- **Business development team and management:** how many quotes were accepted, how much value was signed back this month and this year, and how that compares with last year.
 - **Team leads:** which agents, services, industries and lead channels the signed value comes from.
 - **Finance and management:** how much contracted work has been billed, and how much is still to bill, by entity, agent and client.
 
 ## 2. The routine
 
-1. Open the dashboard and sign in with your company Microsoft account.
-2. Check **Last updated** in the header. If the register or a lead tracker changed since then, press **Refresh now** and wait about a minute; the page reloads by itself.
+1. Open the web app and sign in with your company Microsoft account.
+2. Check **Last updated** in the header. If the register or a lead tracker changed since then, press **Refresh now** and wait about a minute; the page reloads by itself. Anyone who is signed in can press it, so you never have to ask one person to refresh for you.
 3. Pick a view in the left sidebar. Filters at the top apply to that view only.
 4. Click any bar to filter the whole page to it; click it again (or the × on the "Filtered by" chip) to clear.
 
@@ -103,11 +103,11 @@ Each card shows its formula behind the ⓘ. In short ("this year" = the year of 
 
 | Compared with | Why it can differ |
 |---|---|
-| A count of rows in the register | the dashboard counts **distinct quotes**; one quote can have many task lines |
+| A count of rows in the register | the web app counts **distinct quotes**; one quote can have many task lines |
 | Last month's screenshot | quotes are signed back late: a quote from December counts in this year's acceptance rate when it is signed in January |
 | Quote vs Billing vs the Quote Report (CV) | Quote vs Billing filters by **billing month** as well; clear the Billing Month filter to compare |
 | Total invoicing in the accounting system | Billing To Date covers only invoices tied to quotes with a contract value |
-| Another branch's report | this dashboard covers one branch (and its tax-advisory quotes) only |
+| Another branch's report | this web app covers one branch (and its tax-advisory quotes) only |
 
 ## 6. When something looks wrong
 
@@ -115,7 +115,7 @@ Each card shows its formula behind the ⓘ. In short ("this year" = the year of 
 |---|---|---|
 | Figures look old | nobody has refreshed since the register changed | press **Refresh now**, wait about a minute |
 | "Another refresh is running" | someone else pressed Refresh | wait a minute and reload |
-| Refresh fails with a message | a source file was moved, renamed, or a column header changed | the message names the missing file or column; fix the file or tell the dashboard owner |
-| Lead counts drop to almost nothing for one channel | that lead file was moved or its sharing changed | tell the dashboard owner; the other channels keep working |
+| Refresh fails with a message | a source file was moved, renamed, or a column header changed | the message names the missing file or column; fix the file or tell the web app's owner |
+| Lead counts drop to almost nothing for one channel | that lead file was moved or its sharing changed | tell the web app's owner; the other channels keep working |
 | Quote vs Billing shows zeros | the Billing Month filter is on a period with no billing | choose "All" in Billing Month |
 | "Access restricted" after sign-in | you signed in with a personal or non-company account | use **Sign out and try a different account** |

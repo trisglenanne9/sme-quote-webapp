@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
-  <title>SME Quote Dashboard: technical architecture</title>
+  <title>SME Quote Web App: technical architecture</title>
   <desc>Azure Function app with four HTTP endpoints, two identities (an Entra app registration with Graph Sites.Selected, and a system-assigned managed identity), private Blob storage, and an Azure Static Web App behind Entra ID sign-in.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -20,7 +20,7 @@
   </defs>
 
   <rect x="0" y="0" width="1320" height="820" rx="18" fill="#f4f6f9"/>
-  <text x="24" y="40" font-size="22" font-weight="700" fill="#1f2733">SME Quote Dashboard: technical architecture</text>
+  <text x="24" y="40" font-size="22" font-weight="700" fill="#1f2733">SME Quote Web App: technical architecture</text>
   <text x="24" y="64" font-size="14" fill="#5a6676">Endpoints, identities and data stores. Names are generic; the real resource names are private.</text>
 
   <!-- column groups -->
