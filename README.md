@@ -16,7 +16,7 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 
 ## See it working
 
-[![Cover: Which quotes did clients accept, and what is still to invoice? Click to watch the 1:28 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
+[![Cover: A Power BI report rebuilt as a secure Azure web app. Click to watch the 1:28 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
 
 *The 1:28 walkthrough, with voiceover and captions: the problem (one person could refresh it, everyone else waited) · the approach, including how it is built on Microsoft Azure (Excel files read, never changed; one Refresh rebuilds one shared data file; company work accounts only) · a quote accepted, then any member of staff presses Refresh · the rule behind each number. Every number is made up.* Captions: [video.srt](https://trisglenanne9.github.io/sme-quote-webapp/video.srt).
 
