@@ -10,15 +10,15 @@ Charts were the easy part. This page explains **how the pieces fit together**: w
 | | |
 |---|---|
 | 🖱️ **[Try the demo](https://trisglenanne9.github.io/sme-quote-webapp/)** | the real front end with made-up data, in your browser, no login |
-| ▶️ **[Watch the 2-minute video](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)** | where the data comes from, a live refresh from Excel, then the daily work, with voiceover and captions |
+| ▶️ **[Watch the 1:28 walkthrough](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)** | the problem, how it is built, then the app at work, with voiceover and captions |
 | 📘 **[User guide](docs/GUIDE.md)** | every view, filter and definition |
 | 🛠️ **[Technical architecture](docs/ARCHITECTURE.md)** | the same design in developer detail |
 
 ## See it working
 
-[![The walkthrough video: how it is built, then the Quote Report, click-to-filter, the Quote Tree and Quote vs Billing](docs/video/poster.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
+[![Cover: Which quotes did clients accept, and what is still to invoice? Click to watch the 1:28 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/sme-quote-webapp/video.mp4)
 
-*The 1:50 walkthrough, with voiceover and captions: what it replaced · how it is built · the source files · a quote marked signed back in Excel, then Refresh runs the real engines and this month's signed-back value moves from RM 607K to RM 627K · the formula behind each card · click to filter · the Quote Tree · the Lead Tracker · Quote vs Billing · client search.* If the player doesn't open, [download the video](docs/video/sme-quote-dashboard-walkthrough.mp4) (MP4, 11 MB). Captions: [captions.srt](docs/video/captions.srt).
+*The 1:28 walkthrough, with voiceover and captions: the problem (one person could refresh it, everyone else waited) · the approach, including how it is built on Microsoft Azure (Excel files read, never changed; one Refresh rebuilds one shared data file; company work accounts only) · a quote accepted, then any member of staff presses Refresh · the rule behind each number. Every number is made up.* Captions: [video.srt](https://trisglenanne9.github.io/sme-quote-webapp/video.srt).
 
 ![Click a bar and every chart follows; then drill the Quote Tree from year to agent entity to service](docs/images/demo.gif)
 
